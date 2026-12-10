@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Fraua de Hernes | Juegos de Mesa Artesanales y Libros</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        crema: '#FAF7F2',
+                        blancoHueso: '#FFFDF9',
+                        maderaClara: '#E5D3B3',
+                        maderaMedia: '#B88B58',
+                        maderaOscura: '#4A321F',
+                        nogal: '#2E1D11',
+                        rojoFraua: '#9E2A2B',
+                        rojoOscuro: '#781D1E',
+                    },
+                    fontFamily: {
+                        titulo: ['Cinzel', 'serif'],
+                        cuerpo: ['Lora', 'serif'],
+                        ui: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-crema text-nogal font-cuerpo antialiased selection:bg-rojoFraua selection:text-blancoHueso">
+
+    <!-- Navegación Superior -->
+    <header class="sticky top-0 z-40 bg-blancoHueso/95 backdrop-blur-md border-b border-maderaClara shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+            <!-- Logotipo HF Entrelazado -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 rounded-xl bg-rojoFraua text-blancoHueso flex items-center justify-center shadow-md border-2 border-maderaMedia group-hover:bg-rojoOscuro transition-colors">
+                    <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Letra H y F entrelazadas estilo forja y ebanistería -->
+                        <path d="M16 12V52M16 32H36M36 12V52" stroke="#FFFDF9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M36 12H52M36 28H48" stroke="#E5D3B3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="16" cy="12" r="2.5" fill="#E5D3B3"/>
+                        <circle cx="16" cy="52" r="2.5" fill="#E5D3B3"/>
+                        <circle cx="36" cy="52" r="2.5" fill="#E5D3B3"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-titulo text-lg sm:text-xl font-bold tracking-wide text-nogal block leading-none">LA FRAUA DE HERNES</span>
+                    <span class="font-ui text-xs text-maderaOscura tracking-widest uppercase">Taller de Madera & Papel</span>
+                </div>
+            </a>
+
+            <!-- Enlaces de navegación -->
+            <nav class="hidden md:flex items-center gap-8 font-ui text-sm font-medium text-maderaOscura">
+                <a href="#exposicion" class="hover:text-rojoFraua transition-colors">Exposición de Piezas</a>
+                <a href="#artesano" class="hover:text-rojoFraua transition-colors">El Artesano</a>
+                <a href="#contacto" class="px-4 py-2 rounded-lg bg-rojoFraua text-blancoHueso hover:bg-rojoOscuro transition-colors shadow-sm">Encargos y Contacto</a>
+            </nav>
+
+            <!-- Botón menú móvil -->
+            <button id="menuBtn" aria-label="Abrir menú" class="md:hidden p-2 rounded-lg text-nogal hover:bg-maderaClara/40">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Menú desplegable móvil -->
+        <div id="mobileMenu" class="hidden md:hidden bg-blancoHueso border-b border-maderaClara px-4 py-4 space-y-3 font-ui text-sm">
+            <a href="#exposicion" class="block py-2 text-maderaOscura hover:text-rojoFraua font-medium">Exposición de Piezas</a>
+            <a href="#artesano" class="block py-2 text-maderaOscura hover:text-rojoFraua font-medium">El Artesano</a>
+            <a href="#contacto" class="block py-2 text-rojoFraua font-semibold">Encargos y Contacto</a>
+        </div>
+    </header>
+
+    <!-- Sección Principal / Hero -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-blancoHueso via-crema to-maderaClara/30 border-b border-maderaClara">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rojoFraua/10 border border-rojoFraua/30 text-rojoFraua font-ui text-xs font-semibold uppercase tracking-wider">
+                    <span class="w-2 h-2 rounded-full bg-rojoFraua"></span>
+                    Exposición Virtual de Piezas Únicas
+                </div>
+                <h1 class="font-titulo text-3xl sm:text-5xl font-extrabold text-nogal leading-tight">
+                    Madera tallada a mano y libros hechos con calma.
+                </h1>
+                <p class="text-base sm:text-lg text-maderaOscura leading-relaxed max-w-2xl">
+                    Bienvenido a la muestra personal de <strong>La Fraua de Hernes</strong>. Una colección humilde de juegos históricos y cuadernos de afición fabricados sin prisas en un pequeño taller doméstico, disponibles a precios justos para quien sepa apreciarlos.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-2 font-ui">
+                    <a href="#exposicion" class="px-6 py-3.5 rounded-xl bg-rojoFraua text-blancoHueso font-medium hover:bg-rojoOscuro transition-all shadow-md">
+                        Ver la Exposición
+                    </a>
+                    <a href="#artesano" class="px-6 py-3.5 rounded-xl bg-blancoHueso text-nogal border border-maderaMedia font-medium hover:bg-maderaClara/30 transition-all">
+                        Conocer al Artesano
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tarjeta Visual Destacada -->
+            <div class="lg:col-span-5">
+                <div class="relative rounded-2xl overflow-hidden shadow-xl border-4 border-blancoHueso bg-maderaOscura">
+                    <img 
+                        src="https://images.unsplash.com/photo-1586165368502-1bad197a6461?auto=format&fit=crop&w=900&q=80" 
+                        alt="Tablero de ajedrez artesanal en madera" 
+                        class="w-full h-72 sm:h-80 object-cover opacity-95"
+                        onerror="this.src='https://placehold.co/800x600/4A321F/FFFDF9?text=Ajedrez+Artesanal+de+Madera'"
+                    >
+                    <div class="bg-nogal/95 text-blancoHueso p-4 flex items-center justify-between border-t border-maderaMedia/40">
+                        <div>
+                            <p class="font-titulo text-sm text-maderaClara">Obra de Taller</p>
+                            <p class="text-sm font-medium">Ajedrez Clásico en Nogal y Arce</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-lg bg-rojoFraua text-blancoHueso font-ui text-sm font-bold">38 €</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo / Exposición de Productos -->
+    <section id="exposicion" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 border-b border-maderaClara pb-6">
+            <div>
+                <span class="font-ui text-xs font-bold uppercase tracking-widest text-rojoFraua">Piezas Disponibles</span>
+                <h2 class="font-titulo text-2xl sm:text-4xl font-bold text-nogal mt-1">Exposición del Taller</h2>
+            </div>
+
+            <!-- Filtros sencillos -->
+            <div class="flex flex-wrap gap-2 font-ui text-sm" id="filterButtons">
+                <button data-filter="todos" class="filter-btn active px-4 py-2 rounded-lg bg-nogal text-blancoHueso font-medium transition-colors">Todos</button>
+                <button data-filter="juegos" class="filter-btn px-4 py-2 rounded-lg bg-blancoHueso text-maderaOscura border border-maderaClara hover:border-rojoFraua transition-colors">Juegos de Mesa</button>
+                <button data-filter="libros" class="filter-btn px-4 py-2 rounded-lg bg-blancoHueso text-maderaOscura border border-maderaClara hover:border-rojoFraua transition-colors">Libros del Hobbie</button>
+            </div>
+        </div>
+
+        <!-- Cuadrícula de Productos -->
+        <div id="productGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Producto 1: Ajedrez Artesanal -->
+            <article data-category="juegos" class="product-card bg-blancoHueso rounded-2xl overflow-hidden border border-maderaClara shadow-sm hover:shadow-lg transition-all flex flex-col">
+                <div class="relative h-60 bg-maderaClara/30 overflow-hidden">
+                    <img 
+                        src="https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=800&q=80" 
+                        alt="Juego de Ajedrez tallado a mano en madera" 
+                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                        onerror="this.src='https://placehold.co/800x600/B88B58/FFFDF9?text=Ajedrez+Artesanal'"
+                    >
+                    <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-blancoHueso/95 text-nogal font-ui text-xs font-semibold shadow-sm border border-maderaClara">
+                        Juego de Mesa
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="font-titulo text-xl font-bold text-nogal">Ajedrez de Taller</h3>
+                            <span class="font-ui text-lg font-bold text-rojoFraua bg-rojoFraua/10 px-2.5 py-0.5 rounded-lg">38 €</span>
+                        </div>
+                        <p class="text-sm text-maderaOscura mt-2 leading-relaxed">
+                            Tablero de madera maciza con escaques encastrados en tonos claros y oscuros, barnizado a muñequilla. Incluye las 32 piezas torneadas y lijadas a mano con base de fieltro rojo.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-maderaClara/60 flex items-center justify-between font-ui text-xs text-maderaOscura">
+                        <span>Madera de haya y nogal</span>
+                        <button onclick="solicitarPieza('Ajedrez de Taller (38 €)')" class="px-3.5 py-2 rounded-lg bg-rojoFraua text-blancoHueso font-medium hover:bg-rojoOscuro transition-colors">
+                            Consultar pieza
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Producto 2: Juego Real de Ur -->
+            <article data-category="juegos" class="product-card bg-blancoHueso rounded-2xl overflow-hidden border border-maderaClara shadow-sm hover:shadow-lg transition-all flex flex-col">
+                <div class="relative h-60 bg-maderaClara/30 overflow-hidden">
+                    <img 
+                        src="https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=800&q=80" 
+                        alt="Tablero artesanal de madera estilo Juego Real de Ur" 
+                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                        onerror="this.src='https://placehold.co/800x600/9E2A2B/FFFDF9?text=Juego+Real+de+Ur'"
+                    >
+                    <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-blancoHueso/95 text-nogal font-ui text-xs font-semibold shadow-sm border border-maderaClara">
+                        Juego Histórico
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="font-titulo text-xl font-bold text-nogal">Juego Real de Ur</h3>
+                            <span class="font-ui text-lg font-bold text-rojoFraua bg-rojoFraua/10 px-2.5 py-0.5 rounded-lg">32 €</span>
+                        </div>
+                        <p class="text-sm text-maderaOscura mt-2 leading-relaxed">
+                            Reproducción artesanal en madera grabada con rosetas tradicionales en rojo carmín y blanco hueso. Viene con sus 14 fichas redondas de dos colores y 4 dados tetraédricos tallados.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-maderaClara/60 flex items-center justify-between font-ui text-xs text-maderaOscura">
+                        <span>Pirograbado y tinta natural</span>
+                        <button onclick="solicitarPieza('Juego Real de Ur (32 €)')" class="px-3.5 py-2 rounded-lg bg-rojoFraua text-blancoHueso font-medium hover:bg-rojoOscuro transition-colors">
+                            Consultar pieza
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Producto 3: Libro Cuaderno de Ebanistería y Juegos -->
+            <article data-category="libros" class="product-card bg-blancoHueso rounded-2xl overflow-hidden border border-maderaClara shadow-sm hover:shadow-lg transition-all flex flex-col">
+                <div class="relative h-60 bg-maderaClara/30 overflow-hidden">
+                    <img 
+                        src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80" 
+                        alt="Libro encuadernado artesanalmente para el hobbie" 
+                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                        onerror="this.src='https://placehold.co/800x600/4A321F/FFFDF9?text=Apuntes+de+Taller+y+Madera'"
+                    >
+                    <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-blancoHueso/95 text-nogal font-ui text-xs font-semibold shadow-sm border border-maderaClara">
+                        Libro del Hobbie
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="font-titulo text-xl font-bold text-nogal">Apuntes de Tableros Antiguos</h3>
+                            <span class="font-ui text-lg font-bold text-rojoFraua bg-rojoFraua/10 px-2.5 py-0.5 rounded-lg">18 €</span>
+                        </div>
+                        <p class="text-sm text-maderaOscura mt-2 leading-relaxed">
+                            Libro encuadernado a mano con cubierta en tela roja y lomo de madera fina. Recopila bocetos, medidas de carpintería e historia breve de los tableros clásicos para aficionados.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-maderaClara/60 flex items-center justify-between font-ui text-xs text-maderaOscura">
+                        <span>140 páginas · Papel verjurado</span>
+                        <button onclick="solicitarPieza('Libro: Apuntes de Tableros Antiguos (18 €)')" class="px-3.5 py-2 rounded-lg bg-rojoFraua text-blancoHueso font-medium hover:bg-rojoOscuro transition-colors">
+                            Consultar libro
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Producto 4: Libro Bitácora del Artesano -->
+            <article data-category="libros" class="product-card bg-blancoHueso rounded-2xl overflow-hidden border border-maderaClara shadow-sm hover:shadow-lg transition-all flex flex-col">
+                <div class="relative h-60 bg-maderaClara/30 overflow-hidden">
+                    <img 
+                        src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80" 
+                        alt="Libros artesanales abiertos sobre mesa de madera" 
+                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                        onerror="this.src='https://placehold.co/800x600/781D1E/FFFDF9?text=Diario+del+Hobbie'"
+                    >
+                    <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-blancoHueso/95 text-nogal font-ui text-xs font-semibold shadow-sm border border-maderaClara">
+                        Libro del Hobbie
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="font-titulo text-xl font-bold text-nogal">Manual del Hobbie en Madera</h3>
+                            <span class="font-ui text-lg font-bold text-rojoFraua bg-rojoFraua/10 px-2.5 py-0.5 rounded-lg">16 €</span>
+                        </div>
+                        <p class="text-sm text-maderaOscura mt-2 leading-relaxed">
+                            Guía ilustrada con dibujos a plumilla sobre tipos de maderas, aceites naturales, barnices y restauración sencilla de piezas de colección en casa.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-maderaClara/60 flex items-center justify-between font-ui text-xs text-maderaOscura">
+                        <span>Cosido artesanal · Tapa dura</span>
+                        <button onclick="solicitarPieza('Manual del Hobbie en Madera (16 €)')" class="px-3.5 py-2 rounded-lg bg-rojoFraua text-blancoHueso font-medium hover:bg-rojoOscuro transition-colors">
+                            Consultar libro
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Producto 5: Ajedrez de Viaje Plegable -->
+            <article data-category="juegos" class="product-card bg-blancoHueso rounded-2xl overflow-hidden border border-maderaClara shadow-sm hover:shadow-lg transition-all flex flex-col">
+                <div class="relative h-60 bg-maderaClara/30 overflow-hidden">
+                    <img 
+                        src="https://images.unsplash.com/photo-1560174038-da43ac74f01b?auto=format&fit=crop&w=800&q=80" 
+                        alt="Piezas de ajedrez de madera de cerca" 
+                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                        onerror="this.src='https://placehold.co/800x600/B88B58/2E1D11?text=Ajedrez+de+Bolsillo'"
+                    >
+                    <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-blancoHueso/95 text-nogal font-ui text-xs font-semibold shadow-sm border border-maderaClara">
+                        Juego de Mesa
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="font-titulo text-xl font-bold text-nogal">Ajedrez Plegable de Sobremesa</h3>
+                            <span class="font-ui text-lg font-bold text-rojoFraua bg-rojoFraua/10 px-2.5 py-0.5 rounded-lg">29 €</span>
+                        </div>
+                        <p class="text-sm text-maderaOscura mt-2 leading-relaxed">
+                            Caja-tablero con cierre de latón envejecido e interior forrado en paño rojo. Pensado para guardar las piezas dentro y llevarlo cómodamente a cualquier reunión.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-maderaClara/60 flex items-center justify-between font-ui text-xs text-maderaOscura">
+                        <span>24 x 24 cm · Cera de abeja</span>
+                        <button onclick="solicitarPieza('Ajedrez Plegable de Sobremesa (29 €)')" class="px-3.5 py-2 rounded-lg bg-rojoFraua text-blancoHueso font-medium hover:bg-rojoOscuro transition-colors">
+                            Consultar pieza
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Producto 6: Cuaderno de Partidas en Blanco -->
+            <article data-category="libros" class="product-card bg-blancoHueso rounded-2xl overflow-hidden border border-maderaClara shadow-sm hover:shadow-lg transition-all flex flex-col">
+                <div class="relative h-60 bg-maderaClara/30 overflow-hidden">
+                    <img 
+                        src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80" 
+                        alt="Cuaderno artesanal con hojas de papel crema" 
+                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                        onerror="this.src='https://placehold.co/800x600/E5D3B3/2E1D11?text=Cuaderno+de+Notas'"
+                    >
+                    <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-blancoHueso/95 text-nogal font-ui text-xs font-semibold shadow-sm border border-maderaClara">
+                        Libro del Hobbie
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="font-titulo text-xl font-bold text-nogal">Libreta de Partidas y Bocetos</h3>
+                            <span class="font-ui text-lg font-bold text-rojoFraua bg-rojoFraua/10 px-2.5 py-0.5 rounded-lg">14 €</span>
+                        </div>
+                        <p class="text-sm text-maderaOscura mt-2 leading-relaxed">
+                            Cuaderno artesanal con el sello HF grabado en portada, cinta marcapáginas roja y papel grueso color crema ideal para anotar partidas o dibujar ideas.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-maderaClara/60 flex items-center justify-between font-ui text-xs text-maderaOscura">
+                        <span>Tamaño A5 · Hilo rojo</span>
+                        <button onclick="solicitarPieza('Libreta de Partidas y Bocetos (14 €)')" class="px-3.5 py-2 rounded-lg bg-rojoFraua text-blancoHueso font-medium hover:bg-rojoOscuro transition-colors">
+                            Consultar libro
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Sección El Artesano (Anónimo, jubilado, barba pelirroja, sombrero, bata y botas) -->
+    <section id="artesano" class="bg-maderaOscura text-blancoHueso py-16 border-y-4 border-maderaMedia">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+            
+            <!-- Ilustración SVG estilizada y respetuosa del artesano anónimo en su taller -->
+            <div class="md:col-span-5 flex justify-center">
+                <div class="w-64 h-72 sm:w-72 sm:h-80 rounded-2xl bg-crema border-4 border-maderaMedia shadow-2xl p-4 flex flex-col items-center justify-between relative overflow-hidden">
+                    <!-- Fondo sutil de vetas de madera -->
+                    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#4A321F_1px,transparent_1px)] [background-size:12px_12px]"></div>
+                    
+                    <!-- Retrato ilustrado del artesano anónimo -->
+                    <svg class="w-48 h-56 relative z-10" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Sombrero de ala ancha marrón -->
+                        <ellipse cx="100" cy="52" rx="64" ry="12" fill="#5C3A21"/>
+                        <path d="M62 52C62 28 76 18 100 18C124 18 138 28 138 52H62Z" fill="#73492B"/>
+                        <rect x="63" y="45" width="74" height="6" fill="#9E2A2B"/>
+                        
+                        <!-- Sombra anónima bajo el sombrero (ojos ocultos discretamente) -->
+                        <path d="M74 54H126V72C126 84 114 92 100 92C86 92 74 84 74 72V54Z" fill="#E8B89A"/>
+                        <path d="M72 54H128V66C112 69 88 69 72 66V54Z" fill="#3B2313" opacity="0.85"/>
+                        
+                        <!-- Gran Barba Pelirroja -->
+                        <path d="M68 68C64 92 72 126 100 132C128 126 136 92 132 68C124 76 114 78 100 78C86 78 76 76 68 68Z" fill="#C84B25"/>
+                        <path d="M84 78C90 73 110 73 116 78C112 85 88 85 84 78Z" fill="#A63817"/>
+                        
+                        <!-- Bata larga de taller color crudo/blanco hueso con detalles rojos -->
+                        <path d="M54 115C54 102 72 96 100 96C128 96 146 102 146 115L156 192H44L54 115Z" fill="#F5EFE6" stroke="#B88B58" stroke-width="2.5"/>
+                        <!-- Solapas y cinturón de la bata -->
+                        <path d="M86 98L100 130L114 98" stroke="#9E2A2B" stroke-width="3" fill="none"/>
+                        <rect x="50" y="144" width="100" height="8" rx="2" fill="#9E2A2B"/>
+                        
+                        <!-- Botas robustas de cuero -->
+                        <path d="M68 192H92V216C92 221 86 224 76 224H64C60 224 58 220 62 216L68 208V192Z" fill="#3E2514"/>
+                        <path d="M108 192H132V208L138 216C142 220 140 224 136 224H124C114 224 108 221 108 216V192Z" fill="#3E2514"/>
+                    </svg>
+
+                    <div class="relative z-10 text-center border-t border-maderaClara w-full pt-2">
+                        <span class="font-titulo text-xs font-bold text-nogal tracking-wider uppercase">El Artesano de La Fraua</span>
+                        <p class="font-ui text-[11px] text-maderaOscura">Taller Anónimo · Jubilado</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Historia breve del artesano -->
+            <div class="md:col-span-7 space-y-5">
+                <div class="inline-block px-3 py-1 rounded-lg bg-rojoFraua text-blancoHueso font-ui text-xs font-semibold uppercase tracking-wider">
+                    Detrás del Banco de Carpintero
+                </div>
+                <h2 class="font-titulo text-2xl sm:text-4xl font-bold text-blancoHueso">
+                    Un jubilado, su barba pelirroja y el olor a viruta
+                </h2>
+                <p class="text-maderaClara leading-relaxed text-base">
+                    Tras toda una vida de trabajo, encontré en la jubilación el tiempo que siempre me faltó. Con mi vieja bata de faena, mis botas cómodas y mi sombrero inseparable, paso las mañanas entre formones, lijas y papel verjurado.
+                </p>
+                <p class="text-maderaClara leading-relaxed text-base">
+                    Prefiero mantenerme en el anonimato y dejar que hablen mis manos. En <strong>La Fraua de Hernes</strong> no hay producción en serie ni precios abusivos: solo piezas hechas por puro amor al oficio, listas para encontrar un nuevo hogar donde las disfruten.
+                </p>
+                <div class="pt-2 flex flex-wrap items-center gap-4 font-ui text-sm">
+                    <div class="flex items-center gap-2 bg-nogal/60 px-4 py-2.5 rounded-xl border border-maderaMedia/40">
+                        <svg class="w-5 h-5 text-rojoFraua" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                        <span id="emailText" class="text-blancoHueso font-medium">taller@lafrauadehernes.es</span>
+                    </div>
+                    <button onclick="copiarCorreo()" class="px-4 py-2.5 rounded-xl bg-blancoHueso text-nogal font-medium hover:bg-maderaClara transition-colors shadow-sm">
+                        Copiar correo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto Directo -->
+    <section id="contacto" class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+        <div class="bg-blancoHueso rounded-2xl border border-maderaClara shadow-md p-6 sm:p-10">
+            <div class="text-center max-w-xl mx-auto mb-8">
+                <span class="font-ui text-xs font-bold uppercase tracking-widest text-rojoFraua">Contacto Directo</span>
+                <h2 class="font-titulo text-2xl sm:text-3xl font-bold text-nogal mt-1">Escribe a La Fraua de Hernes</h2>
+                <p class="text-sm sm:text-base text-maderaOscura mt-2">
+                    Si te interesa alguno de los juegos o libros expuestos, escríbeme un mensaje. Respondo personalmente desde el taller.
+                </p>
+            </div>
+
+            <form id="contactForm" class="space-y-5 font-ui">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="nombre" class="block text-xs font-semibold uppercase tracking-wider text-maderaOscura mb-1.5">Tu nombre o apodo</label>
+                        <input type="text" id="nombre" required placeholder="Ej. Carlos" class="w-full px-4 py-3 rounded-xl bg-crema border border-maderaClara text-nogal focus:outline-none focus:border-rojoFraua">
+                    </div>
+                    <div>
+                        <label for="correoUsuario" class="block text-xs font-semibold uppercase tracking-wider text-maderaOscura mb-1.5">Tu correo electrónico</label>
+                        <input type="email" id="correoUsuario" required placeholder="tu@correo.com" class="w-full px-4 py-3 rounded-xl bg-crema border border-maderaClara text-nogal focus:outline-none focus:border-rojoFraua">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="piezaInteres" class="block text-xs font-semibold uppercase tracking-wider text-maderaOscura mb-1.5">Pieza o libro de interés</label>
+                    <input type="text" id="piezaInteres" placeholder="Selecciona una pieza arriba o escríbela aquí" class="w-full px-4 py-3 rounded-xl bg-crema border border-maderaClara text-nogal focus:outline-none focus:border-rojoFraua">
+                </div>
+
+                <div>
+                    <label for="mensaje" class="block text-xs font-semibold uppercase tracking-wider text-maderaOscura mb-1.5">Mensaje para el artesano</label>
+                    <textarea id="mensaje" rows="4" required placeholder="Hola, me gustaría saber si sigue disponible..." class="w-full px-4 py-3 rounded-xl bg-crema border border-maderaClara text-nogal focus:outline-none focus:border-rojoFraua"></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                    <p class="text-xs text-maderaOscura">
+                        Correo directo del taller: <strong class="text-rojoFraua">taller@lafrauadehernes.es</strong>
+                    </p>
+                    <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-rojoFraua text-blancoHueso font-semibold hover:bg-rojoOscuro transition-colors shadow-md">
+                        Enviar Mensaje
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer class="bg-nogal text-maderaClara py-10 border-t border-maderaOscura">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-rojoFraua flex items-center justify-center border border-maderaMedia">
+                    <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 12V52M16 32H36M36 12V52" stroke="#FFFDF9" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M36 12H52M36 28H48" stroke="#E5D3B3" stroke-width="5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <span class="font-titulo text-sm font-bold text-blancoHueso tracking-wider">LA FRAUA DE HERNES</span>
+            </div>
+            <p class="font-ui text-xs text-center sm:text-right text-maderaClara/80">
+                Artesanía anónima en madera y encuadernación · Contacto: taller@lafrauadehernes.es
+            </p>
+        </div>
+    </footer>
+
+    <!-- Notificación flotante (Toast) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-nogal text-blancoHueso border-l-4 border-rojoFraua px-5 py-3.5 rounded-xl shadow-xl font-ui text-sm max-w-sm">
+        <p id="toastMessage">Mensaje enviado correctamente.</p>
+    </div>
+
+    <script>
+        // Menú móvil
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Filtrado de categorías
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Actualizar estilos de botones
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-nogal', 'text-blancoHueso');
+                    b.classList.add('bg-blancoHueso', 'text-maderaOscura', 'border', 'border-maderaClara');
+                });
+                btn.classList.remove('bg-blancoHueso', 'text-maderaOscura', 'border', 'border-maderaClara');
+                btn.classList.add('bg-nogal', 'text-blancoHueso');
+
+                const filter = btn.getAttribute('data-filter');
+                productCards.forEach(card => {
+                    if (filter === 'todos' || card.getAttribute('data-category') === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Mostrar notificación personalizada
+        function mostrarNotificacion(texto) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = texto;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3800);
+        }
+
+        // Copiar correo al portapapeles de forma compatible
+        function copiarCorreo() {
+            const correo = document.getElementById('emailText').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = correo;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                mostrarNotificacion('Correo copiado: ' + correo);
+            } catch (err) {
+                mostrarNotificacion('Correo del taller: ' + correo);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Rellenar formulario al hacer clic en "Consultar pieza"
+        function solicitarPieza(nombrePieza) {
+            const inputPieza = document.getElementById('piezaInteres');
+            const seccionContacto = document.getElementById('contacto');
+            inputPieza.value = nombrePieza;
+            seccionContacto.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                document.getElementById('nombre').focus();
+            }, 600);
+        }
+
+        // Envío del formulario de contacto
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre').value;
+            mostrarNotificacion(`Gracias, ${nombre}. Tu nota para el artesano ha sido preparada.`);
+            this.reset();
+        });
+    </script>
+</body>
+</html>
